@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LinkAffiliate</title>
+    <meta name="description" content="Cole o link de um produto da Shopee e receba o link de afiliado na hora.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="cabecalho">
+            <p class="marca">LinkAffiliate</p>
+            <h1 class="titulo">Transforme links em oportunidades.</h1>
+            <p class="descricao">
+                Cole o link de um produto da Shopee e receba
+                o link de afiliado pronto para compartilhar.
+            </p>
+        </header>
+
+        <section class="cartao" id="areaFormulario">
+            <form id="formulario" novalidate>
+                <label class="rotulo" for="productUrl">
+                    Link do produto
+                </label>
+
+                <input
+                    class="campo"
+                    type="url"
+                    id="productUrl"
+                    placeholder="https://shopee.com.br/produto..."
+                    autocomplete="off"
+                    inputmode="url"
+                >
+
+                <p class="mensagem-erro" id="mensagemErro" role="alert" hidden></p>
+
+                <button class="botao botao-principal" type="submit" id="generateButton">
+                    <span class="botao-texto">Gerar link</span>
+                    <span class="spinner" aria-hidden="true"></span>
+                </button>
+            </form>
+        </section>
+
+        <section class="cartao resultado" id="areaResultado" hidden>
+            <p class="rotulo">Seu link de afiliado</p>
+
+            <div class="link-gerado">
+                <input
+                    class="campo campo-resultado"
+                    type="text"
+                    id="linkGerado"
+                    readonly
+                >
+
+                <button class="botao botao-secundario" type="button" id="copyButton">
+                    Copiar
+                </button>
+            </div>
+
+            <p class="agradecimento">
+                Obrigado, quando ficar rico pago um biz
+            </p>
+
+            <button class="botao-texto-simples" type="button" id="newLinkButton">
+                Gerar outro link
+            </button>
+        </section>
+
+        <section class="historico" id="areaHistorico" hidden>
+            <div class="historico-topo">
+                <h2 class="historico-titulo">Últimos links</h2>
+
+                <button class="botao-texto-simples" type="button" id="clearHistoryButton">
+                    Limpar
+                </button>
+            </div>
+
+            <ul class="historico-lista" id="listaHistorico"></ul>
+        </section>
+    </main>
+
+    <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

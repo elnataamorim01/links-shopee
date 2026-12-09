@@ -1,0 +1,13 @@
+{
+    "name": "linkaffiliate",
+    "version": "1.0.0",
+    "description": "Gerador de links de afiliados da Shopee usando a Open API oficial.",
+    "private": true,
+    "scripts": {
+        "dev": "vercel dev",
+        "test": "node --test tests/backend.test.js"
+    },
+    "engines": {
+        "node": "22.x"
+    }
+}
