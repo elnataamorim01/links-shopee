@@ -65,7 +65,7 @@ body {
     margin: 0;
     max-width: 44ch;
     color: var(--tinta-suave);
-    font-size: 1.05rem;
+    font-size: 1.10rem;
 }
 
 /* Cartões */
@@ -225,6 +225,22 @@ body {
     font-family: "Bricolage Grotesque", system-ui, sans-serif;
     font-size: 1.15rem;
     animation: surgir 0.4s ease-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.agradecimento img {
+    width: 90px;
+    max-width: 30%;
+    height: auto;
+    flex-shrink: 0;
+}
+
+.agradecimento p {
+    margin: 0;
+    text-align: center;
 }
 
 @keyframes surgir {
