@@ -8,7 +8,7 @@ Site simples para transformar links de produtos da Shopee em links de afiliado d
 2. O navegador envia a URL para `/api/generate` (Vercel Function).
 3. O backend valida a URL, confere o limite por IP e assina a requisição com AppID, timestamp e App Secret.
 4. O backend chama a mutation `generateShortLink` da Shopee e devolve o `shortLink`.
-5. O site mostra o link, o botão de copiar e a mensagem de agradecimento.
+5. O site mostra o link, a mensagem de agradecimento e dois botões: **Copiar** e **Abrir meu link de afiliado**.
 
 O AppID e o App Secret ficam apenas no servidor, em variáveis de ambiente.
 
@@ -20,20 +20,38 @@ linkaffiliate/
 │   ├── index.html        Estrutura da página
 │   ├── css/style.css     Estilos
 │   ├── js/script.js      Lógica do navegador
-│   └── assets/           Imagens (vazio por enquanto)
+│   ├── favicon.png       Ícone da aba (PNG 512x512)
+│   └── foto-agradecimento.jpeg  Imagem da mensagem de agradecimento
 ├── api/
 │   └── generate.js       Endpoint /api/generate
 ├── lib/
 │   ├── shopee.js         Assinatura e chamada à API da Shopee
 │   ├── validarUrl.js     Validação e domínios permitidos
 │   └── limiteRequisicoes.js  Limite por IP
-├── tests/backend.test.js Testes automatizados do backend
+├── tests/
+│   ├── backend.test.js   Testes do backend (Shopee simulada)
+│   └── frontend.test.js  Verificações do HTML (imagens, favicon, botões)
 ├── .env.example
 ├── .gitignore
 ├── package.json
 ├── vercel.json
 └── README.md
 ```
+
+## Botões do resultado e abertura no app da Shopee
+
+Depois de gerar o link, o usuário tem duas opções:
+
+- **Copiar**: copia o link de afiliado.
+- **Abrir meu link de afiliado**: abre exatamente o mesmo link de afiliado retornado pela Shopee. Nenhum parâmetro é removido ou alterado, e a URL original do produto não é usada.
+
+Como a abertura no app funciona: o botão é um link comum (`<a href>`) para o link curto de afiliado da Shopee. Em celulares, links universais (iOS) e App Links (Android) fazem o sistema operacional abrir o app da Shopee quando ele está instalado e o domínio do link está associado ao app. Não são usados esquemas de URL próprios (como `shopee://`), porque não existe documentação oficial pública para eles e poderiam quebrar o rastreamento da comissão.
+
+Limitações:
+
+- A decisão de abrir o app é do sistema operacional e da Shopee, não do site. Sem o app instalado, ou se a associação do domínio não estiver ativa no aparelho, o link abre no navegador. A atribuição da comissão continua valendo, pois o link é o mesmo.
+- Esse comportamento não foi validado em aparelhos reais (Android e iOS). Teste com um celular real após publicar.
+- Alguns navegadores embutidos (por exemplo, dentro de aplicativos de mensagem) podem abrir o link na própria janela, sem chamar o app.
 
 ## Configurar AppID e App Secret
 
@@ -97,7 +115,7 @@ Testes automatizados (não chamam a Shopee de verdade):
 npm test
 ```
 
-Teste real, com as credenciais configuradas:
+Teste real, com as credenciais configuradas (inclua um teste em Android e outro em iPhone, tocando em **Abrir meu link de afiliado**):
 
 1. Abra o site (local ou publicado).
 2. Cole um link de produto, por exemplo `https://shopee.com.br/...`.

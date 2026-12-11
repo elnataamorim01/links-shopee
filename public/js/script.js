@@ -11,6 +11,7 @@ const areaResultado = document.getElementById("areaResultado");
 const campoLinkGerado = document.getElementById("linkGerado");
 const botaoCopiar = document.getElementById("copyButton");
 const botaoNovoLink = document.getElementById("newLinkButton");
+const botaoAbrirLink = document.getElementById("openAffiliateLink");
 const areaHistorico = document.getElementById("areaHistorico");
 const listaHistorico = document.getElementById("listaHistorico");
 const botaoLimparHistorico = document.getElementById("clearHistoryButton");
@@ -53,8 +54,18 @@ function definirCarregando(carregando) {
         : "Gerar link";
 }
 
+// Usa exatamente o link de afiliado retornado pela Shopee, sem alterações.
+// O sistema operacional decide se abre o app da Shopee (links universais).
+function definirLinkParaAbrir(link) {
+    const linkSeguro = link.startsWith("https://");
+
+    botaoAbrirLink.hidden = !linkSeguro;
+    botaoAbrirLink.href = linkSeguro ? link : "#";
+}
+
 function mostrarResultado(link) {
     campoLinkGerado.value = link;
+    definirLinkParaAbrir(link);
     areaFormulario.hidden = true;
     areaResultado.hidden = false;
 }
