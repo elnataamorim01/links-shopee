@@ -12,6 +12,11 @@ const campoLinkGerado = document.getElementById("linkGerado");
 const botaoCopiar = document.getElementById("copyButton");
 const botaoNovoLink = document.getElementById("newLinkButton");
 const botaoAbrirLink = document.getElementById("openAffiliateLink");
+const botaoAbrirNavegador = document.getElementById("openBrowserLink");
+const botaoEntrarShopee = document.getElementById("enterShopeeButton");
+const modalInstrucoes = document.getElementById("modalInstrucoes");
+const botaoContinuarShopee = document.getElementById("continueShopeeButton");
+const botaoFecharModal = document.getElementById("closeModalButton");
 const areaHistorico = document.getElementById("areaHistorico");
 const listaHistorico = document.getElementById("listaHistorico");
 const botaoLimparHistorico = document.getElementById("clearHistoryButton");
@@ -61,6 +66,10 @@ function definirLinkParaAbrir(link) {
 
     botaoAbrirLink.hidden = !linkSeguro;
     botaoAbrirLink.href = linkSeguro ? link : "#";
+
+    // O botão do navegador usa o mesmo link de afiliado, em nova aba.
+    botaoAbrirNavegador.hidden = !linkSeguro;
+    botaoAbrirNavegador.href = linkSeguro ? link : "#";
 }
 
 function mostrarResultado(link) {
@@ -235,6 +244,26 @@ botaoCopiar.addEventListener("click", function () {
 });
 
 botaoNovoLink.addEventListener("click", reiniciarFormulario);
+
+// Pop-up "Entrar na Shopee": sempre mostra as instruções antes de redirecionar.
+botaoEntrarShopee.addEventListener("click", function () {
+    modalInstrucoes.showModal();
+});
+
+botaoFecharModal.addEventListener("click", function () {
+    modalInstrucoes.close();
+});
+
+botaoContinuarShopee.addEventListener("click", function () {
+    modalInstrucoes.close();
+});
+
+// Clique fora da caixa (no fundo escurecido) também fecha o pop-up.
+modalInstrucoes.addEventListener("click", function (evento) {
+    if (evento.target === modalInstrucoes) {
+        modalInstrucoes.close();
+    }
+});
 
 botaoLimparHistorico.addEventListener("click", function () {
     salvarHistorico([]);

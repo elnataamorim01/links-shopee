@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Montserrat:wght@700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="/favicon.png" type="image/png">
@@ -21,10 +21,11 @@
             <p class="marca">LinkAffiliate</p>
             <h1 class="titulo">Transforme links em oportunidades.</h1>
             <p class="descricao">
-                Poderia estar roubando, poderia estar matando, mas estou aqui, apenas solicitando que adicione o código
-                de seu produto da Shopee aqui, e finalizar a compra pelo link que será gerado.<br><br>
-                Não é golpe, esse sistema foi criado por mim <strong>Elnatã o melhor</strong> para facilitar gerar links
-                dos produtos da Shopee, dessa forma ganho comissão pela compra.
+                Site simples para gerar links de afiliado da Shopee. Basta colar o link do produto e receber o link de afiliado na hora.
+                <br><br>
+                Ou então clicar no botão <strong>Entrar na Shopee</strong> para acessar a loja com meu link de afiliado e fazer suas compras normalmente. Qualquer produto adicionado no carrinho <strong>depois de entrar pelo link</strong> será contabilizado como comissão. Recomento ler as instruções ao clicar no botão.
+                <br><br>
+                <strong>Obs:</strong> <u>Esse sistema está em fase de testes, então se você encontrar algum problema, por favor me avise.</u>
             </p>
         </header>
 
@@ -57,12 +58,17 @@
                 </button>
             </div>
 
-            <a class="botao botao-principal botao-link btn-shopee" id="openAffiliateLink" href="#" target="_blank" rel="noopener">
-                Abrir na Shopee
+            <a class="botao botao-principal botao-link btn-shopee" id="openAffiliateLink" href="#" target="_blank"
+                rel="noopener">
+                Abrir no app Shopee
+            </a>
+
+            <a class="botao botao-principal botao-link btn-shopee" id="openBrowserLink" href="#" target="_blank"
+                rel="noopener">
+                Abrir no navegador
             </a>
 
             <p class="agradecimento">
-                <img src="/foto-agradecimento.jpeg" alt="Imagem de agradecimento">
                 Obrigado, quando ficar rico pago uma caixa de biz...
             </p>
 
@@ -82,7 +88,63 @@
 
             <ul class="historico-lista" id="listaHistorico"></ul>
         </section>
+
+        <section class="cartao cartao-destaque" id="areaEntrarShopee">
+            <h2 class="secao-titulo">Entrar na Shopee pelo meu link</h2>
+
+            <p class="secao-texto">Você será direcionado para um produto aleatório da Shopee. Ele serve apenas como ponto de entrada para vincular sua visita ao meu link de afiliado. </p>
+
+            <button class="botao botao-principal btn-shopee" type="button" id="enterShopeeButton">
+                <img src="icone-link-btn.png" alt="" height="15rem">Entrar na Shopee
+            </button>
+        </section>
     </main>
+
+    <dialog class="modal" id="modalInstrucoes" aria-labelledby="modalTitulo">
+        <div class="modal-conteudo">
+            <h2 class="modal-titulo" id="modalTitulo">
+                <svg class="modal-icone" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                    <path d="M12 3 2 21h20L12 3z" fill="currentColor"></path>
+                    <rect x="11" y="9.5" width="2" height="6" rx="1" fill="#ffffff"></rect>
+                    <circle cx="12" cy="18" r="1.2" fill="#ffffff"></circle>
+                </svg>
+                <span>Antes de continuar, leia com atenção!</span>
+            </h2>
+
+            <div class="modal-bloco">
+                <p class="modal-subtitulo">Sobre o produto que será aberto:</p>
+
+                <p class="modal-texto">
+                    Você será direcionado para um produto aleatório da Shopee.
+                    Ele serve apenas como ponto de entrada para vincular sua visita ao meu link de afiliado.
+                    Você não precisa comprar esse produto!
+                </p>
+            </div>
+
+            <hr class="modal-divisor">
+
+            <div class="modal-bloco">
+                <p class="modal-subtitulo">Para ajudar no teste:</p>
+
+                <ol class="modal-lista">
+                    <li>Não utilize produtos que já estejam no seu carrinho.</li>
+                    <li>Entre na Shopee pelo botão abaixo.</li>
+                    <li>Escolha um produto novo e adicione ao carrinho depois de acessar pelo link.</li>
+                    <li>Após é só realizar o pagamento normalmente</li>
+                    <li>Obrigado! 😁</li>
+                </ol>
+            </div>
+
+            <a class="botao botao-principal botao-link btn-shopee" id="continueShopeeButton"
+                href="https://s.shopee.com.br/3B9hR9FCCz" target="_blank" rel="noopener">
+                Entendi, continuar para Shopee
+            </a>
+
+            <button class="botao-texto-simples modal-voltar" type="button" id="closeModalButton">
+                Voltar
+            </button>
+        </div>
+    </dialog>
 
     <div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
 

@@ -8,7 +8,7 @@ Site simples para transformar links de produtos da Shopee em links de afiliado d
 2. O navegador envia a URL para `/api/generate` (Vercel Function).
 3. O backend valida a URL, confere o limite por IP e assina a requisição com AppID, timestamp e App Secret.
 4. O backend chama a mutation `generateShortLink` da Shopee e devolve o `shortLink`.
-5. O site mostra o link, a mensagem de agradecimento e dois botões: **Copiar** e **Abrir meu link de afiliado**.
+5. O site mostra o link, a mensagem de agradecimento e os botões **Copiar**, **Abrir no app Shopee** e **Abrir no navegador**. Há ainda uma área independente, **Entrar na Shopee pelo meu link**, que abre um pop-up com instruções antes de redirecionar.
 
 O AppID e o App Secret ficam apenas no servidor, em variáveis de ambiente.
 
@@ -20,8 +20,7 @@ linkaffiliate/
 │   ├── index.html        Estrutura da página
 │   ├── css/style.css     Estilos
 │   ├── js/script.js      Lógica do navegador
-│   ├── favicon.png       Ícone da aba (PNG 512x512)
-│   └── foto-agradecimento.jpeg  Imagem da mensagem de agradecimento
+│   └── favicon.png       Ícone da aba (PNG 512x512)
 ├── api/
 │   └── generate.js       Endpoint /api/generate
 ├── lib/
@@ -30,7 +29,7 @@ linkaffiliate/
 │   └── limiteRequisicoes.js  Limite por IP
 ├── tests/
 │   ├── backend.test.js   Testes do backend (Shopee simulada)
-│   └── frontend.test.js  Verificações do HTML (imagens, favicon, botões)
+│   └── frontend.test.js  Verificações do HTML (favicon, botões, pop-up)
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -40,10 +39,13 @@ linkaffiliate/
 
 ## Botões do resultado e abertura no app da Shopee
 
-Depois de gerar o link, o usuário tem duas opções:
+Depois de gerar o link, o usuário tem três opções:
 
 - **Copiar**: copia o link de afiliado.
-- **Abrir meu link de afiliado**: abre exatamente o mesmo link de afiliado retornado pela Shopee. Nenhum parâmetro é removido ou alterado, e a URL original do produto não é usada.
+- **Abrir no app Shopee**: abre o link de afiliado retornado pela Shopee. No celular, o sistema operacional pode abrir o app.
+- **Abrir no navegador**: abre o mesmo link de afiliado em uma nova aba, para quem usa a Shopee pelo computador.
+
+Os dois botões de abertura usam exatamente o mesmo link. Nenhum parâmetro é removido ou alterado, e a URL original do produto não é usada.
 
 Como a abertura no app funciona: o botão é um link comum (`<a href>`) para o link curto de afiliado da Shopee. Em celulares, links universais (iOS) e App Links (Android) fazem o sistema operacional abrir o app da Shopee quando ele está instalado e o domínio do link está associado ao app. Não são usados esquemas de URL próprios (como `shopee://`), porque não existe documentação oficial pública para eles e poderiam quebrar o rastreamento da comissão.
 
@@ -51,7 +53,12 @@ Limitações:
 
 - A decisão de abrir o app é do sistema operacional e da Shopee, não do site. Sem o app instalado, ou se a associação do domínio não estiver ativa no aparelho, o link abre no navegador. A atribuição da comissão continua valendo, pois o link é o mesmo.
 - Esse comportamento não foi validado em aparelhos reais (Android e iOS). Teste com um celular real após publicar.
+- Os dois botões de abertura apontam para o mesmo link `https://`. A única diferença é que o botão do navegador sempre abre em nova aba. Não existe uma forma segura e documentada de forçar a abertura no navegador em um celular que tenha o app instalado: nesse caso o sistema pode abrir o app mesmo assim. No computador, ambos abrem no navegador.
 - Alguns navegadores embutidos (por exemplo, dentro de aplicativos de mensagem) podem abrir o link na própria janela, sem chamar o app.
+
+## Entrar na Shopee pelo meu link
+
+Área independente da geração de links, no final da página. O botão **Entrar na Shopee** sempre abre primeiro um pop-up com as instruções ("Antes de continuar, leia com atenção!"). Só ao clicar em **Entendi, continuar para Shopee** o usuário é levado ao link de afiliado fixo, definido no atributo `href` do botão `continueShopeeButton` em `public/index.html`. Para trocar o link, altere apenas esse atributo. O botão **Voltar**, a tecla Esc e o clique fora da caixa fecham o pop-up.
 
 ## Configurar AppID e App Secret
 

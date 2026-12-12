@@ -7,8 +7,8 @@
     --destaque: #4b3ff0;
     --destaque-escuro: #3a30c4;
     --sol: #ffd23f;
-    --bg-shopee: #ED4E2D;
-    --bg-shopee-dark: #d7472a;
+    --bg-shopee: #F4511E;
+    --bg-shopee-dark: #D7471A;
     --erro: #b42318;
     --erro-fundo: #fdecea;
     --raio: 14px;
@@ -21,7 +21,7 @@
 body {
     margin: 0;
     min-height: 100vh;
-    background: var(--fundo);
+    background: var(--superficie);
     color: var(--tinta);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     line-height: 1.5;
@@ -65,9 +65,9 @@ body {
 
 .descricao {
     margin: 0;
-    max-width: 44ch;
+    max-width: 60ch;
     color: var(--tinta-suave);
-    font-size: 1rem;
+    font-size: 0.9rem;
 }
 
 /* Cartões */
@@ -136,8 +136,8 @@ body {
     border: none;
     border-radius: 10px;
     font-size: 1rem;
-    font-weight: 600;
-    font-family: inherit;
+    font-weight: 700;
+    font-family: "Montserrat", system-ui, sans-serif;
     cursor: pointer;
 }
 
@@ -246,14 +246,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-}
-
-.agradecimento img {
-    width: 90px;
-    max-width: 30%;
-    height: auto;
-    flex-shrink: 0;
+    text-align: center;
 }
 
 @keyframes surgir {
@@ -327,6 +320,114 @@ body {
     font-weight: 600;
     font-family: inherit;
     cursor: pointer;
+}
+
+/* Segunda área: Entrar na Shopee */
+
+.cartao-destaque {
+    border: 2px solid var(--bg-shopee);
+    margin-top: 12px;
+}
+
+.secao-titulo {
+    margin: 0;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+}
+
+.secao-texto {
+    margin: 0;
+    color: var(--tinta-suave);
+}
+
+.explicacao{
+    text-align: center;
+    text-decoration: underline;
+}
+
+.explicacao:hover{
+    color: var(--destaque);
+    cursor: pointer;
+}
+
+/* Pop-up de instruções */
+
+.modal {
+    width: calc(100% - 32px);
+    max-width: 480px;
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 2px solid var(--bg-shopee);
+    border-radius: 16px;
+    background: var(--superficie);
+    color: var(--tinta);
+    overflow-y: auto;
+}
+
+.modal::backdrop {
+    background: rgba(16, 24, 40, 0.6);
+}
+
+.modal-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 20px 20px;
+}
+
+.modal-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    line-height: 1.2;
+}
+
+.modal-icone {
+    flex-shrink: 0;
+    color: var(--bg-shopee);
+}
+
+.modal-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.modal-subtitulo {
+    margin: 0;
+    font-weight: 700;
+}
+
+.modal-texto {
+    margin: 0;
+    color: var(--tinta-suave);
+}
+
+.modal-divisor {
+    width: 100%;
+    margin: 0;
+    border: none;
+    border-top: 1px solid var(--borda);
+}
+
+.modal-lista {
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--tinta-suave);
+}
+
+.modal-voltar {
+    align-self: center;
+    color: var(--tinta-suave);
 }
 
 /* Aviso temporário */
