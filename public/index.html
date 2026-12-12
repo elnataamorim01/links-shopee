@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,19 +10,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap"
-        rel="stylesheet"
-    >
+        rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="/favicon.png" type="image/png">
 </head>
+
 <body>
     <main class="container">
         <header class="cabecalho">
             <p class="marca">LinkAffiliate</p>
             <h1 class="titulo">Transforme links em oportunidades.</h1>
             <p class="descricao">
-                Poderia estar roubando, poderia estar matando, mas estou aqui, apenas solicitando que adicione o código de seu produto da Shopee aqui, e finalizar a compra pelo link que será gerado.<br><br>
-                Não é golpe, esse sistema foi criado por mim <strong>Elnatã o melhor</strong> para facilitar gerar links dos produtos da Shopee, dessa forma ganho comissão pela compra.
+                Poderia estar roubando, poderia estar matando, mas estou aqui, apenas solicitando que adicione o código
+                de seu produto da Shopee aqui, e finalizar a compra pelo link que será gerado.<br><br>
+                Não é golpe, esse sistema foi criado por mim <strong>Elnatã o melhor</strong> para facilitar gerar links
+                dos produtos da Shopee, dessa forma ganho comissão pela compra.
             </p>
         </header>
 
@@ -31,14 +34,8 @@
                     Link do produto
                 </label>
 
-                <input
-                    class="campo"
-                    type="url"
-                    id="productUrl"
-                    placeholder="https://shopee.com.br/produto..."
-                    autocomplete="off"
-                    inputmode="url"
-                >
+                <input class="campo" type="url" id="productUrl" placeholder="https://shopee.com.br/produto..."
+                    autocomplete="off" inputmode="url">
 
                 <p class="mensagem-erro" id="mensagemErro" role="alert" hidden></p>
 
@@ -53,26 +50,15 @@
             <p class="rotulo">Seu link de afiliado</p>
 
             <div class="link-gerado">
-                <input
-                    class="campo campo-resultado"
-                    type="text"
-                    id="linkGerado"
-                    readonly
-                >
+                <input class="campo campo-resultado" type="text" id="linkGerado" readonly>
 
                 <button class="botao botao-secundario" type="button" id="copyButton">
                     Copiar
                 </button>
             </div>
 
-            <a
-                class="botao botao-principal botao-link"
-                id="openAffiliateLink"
-                href="#"
-                target="_blank"
-                rel="noopener"
-            >
-                Abrir meu link de afiliado
+            <a class="botao botao-principal botao-link btn-shopee" id="openAffiliateLink" href="#" target="_blank" rel="noopener">
+                Abrir na Shopee
             </a>
 
             <p class="agradecimento">
@@ -102,4 +88,5 @@
 
     <script src="js/script.js"></script>
 </body>
+
 </html>

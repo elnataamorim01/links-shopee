@@ -7,6 +7,8 @@
     --destaque: #4b3ff0;
     --destaque-escuro: #3a30c4;
     --sol: #ffd23f;
+    --bg-shopee: #ED4E2D;
+    --bg-shopee-dark: #d7472a;
     --erro: #b42318;
     --erro-fundo: #fdecea;
     --raio: 14px;
@@ -65,7 +67,7 @@ body {
     margin: 0;
     max-width: 44ch;
     color: var(--tinta-suave);
-    font-size: 1.05rem;
+    font-size: 1rem;
 }
 
 /* Cartões */
@@ -151,12 +153,23 @@ body {
 }
 
 .botao-principal:hover {
+    transition: 0.2s ease-in-out;
     background: var(--destaque-escuro);
 }
 
 .botao-secundario {
     background: var(--tinta);
     color: #fff;
+}
+
+.btn-shopee{
+    background: var(--bg-shopee);
+    color: #fff;
+}
+
+.btn-shopee:hover{
+    transition: 0.2s ease-in-out;
+    background: var(--bg-shopee-dark);
 }
 
 .botao:disabled {
