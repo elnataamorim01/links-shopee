@@ -163,13 +163,13 @@ body {
 }
 
 .btn-shopee{
-    background: var(--bg-shopee);
+    background: var(--destaque);
     color: #fff;
 }
 
 .btn-shopee:hover{
     transition: 0.2s ease-in-out;
-    background: var(--bg-shopee-dark);
+    background: var(--destaque-escuro);
 }
 
 .botao:disabled {
